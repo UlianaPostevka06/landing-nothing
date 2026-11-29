@@ -1,0 +1,4 @@
+mixin btn(text, href = '#', variant = 'primary', extraClass = '')
+  a(class=`btn btn--${variant} ${extraClass}`.trim(), href=href)&attributes(attributes)
+    block
+    = text
