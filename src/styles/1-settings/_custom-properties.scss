@@ -1,0 +1,75 @@
+// Єдине місце, де SCSS-токени стають CSS custom properties.
+// Решта коду користується var(--...) і не знає про SCSS-змінні.
+@use 'sass:map';
+@use '../2-tools' as *;
+@use 'colors';
+@use 'typography';
+@use 'spacing';
+@use 'effects';
+@use 'grid';
+
+@mixin type-scale($key) {
+  @each $name, $size in map.get(typography.$font-sizes, $key) {
+    --font-size-#{$name}: #{$size};
+  }
+}
+
+@mixin grid-vars($key) {
+  --grid-columns: #{map.get(map.get(grid.$grid, columns), $key)};
+  --grid-gutter: #{map.get(map.get(grid.$grid, gutter), $key)};
+  --grid-margin: #{map.get(map.get(grid.$grid, margin), $key)};
+  --header-height: #{map.get(spacing.$header-height, $key)};
+}
+
+:root {
+  @each $name, $value in colors.$colors {
+    --color-#{$name}: #{$value};
+  }
+
+  @each $name, $value in typography.$font-families {
+    --font-#{$name}: #{$value};
+  }
+
+  @each $name, $value in typography.$font-weights {
+    --font-weight-#{$name}: #{$value};
+  }
+
+  @each $name, $value in typography.$line-heights {
+    --line-height-#{$name}: #{$value};
+  }
+
+  @each $name, $value in typography.$letter-spacings {
+    --letter-spacing-#{$name}: #{$value};
+  }
+
+  @each $name, $value in spacing.$spacing {
+    --space-#{$name}: #{$value};
+  }
+
+  @each $name, $value in effects.$radii {
+    --radius-#{$name}: #{$value};
+  }
+
+  @each $name, $value in effects.$shadows {
+    --shadow-#{$name}: #{$value};
+  }
+
+  @each $name, $value in effects.$transitions {
+    --transition-#{$name}: #{$value};
+  }
+
+  --grid-max-width: #{map.get(grid.$grid, max-width)};
+
+  @include type-scale(mobile);
+  @include grid-vars(mobile);
+
+  @include mq(tablet) {
+    @include type-scale(tablet);
+    @include grid-vars(tablet);
+  }
+
+  @include mq(desktop) {
+    @include type-scale(desktop);
+    @include grid-vars(desktop);
+  }
+}

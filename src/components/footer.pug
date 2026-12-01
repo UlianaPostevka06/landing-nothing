@@ -1,0 +1,9 @@
+footer.c-footer
+  .o-grid
+    a.c-logo.c-footer__logo(href='/', aria-label=`${site.brand} - home`)
+      svg.c-logo__image(aria-hidden='true', focusable='false')
+        use(href='#icon-logo')
+    nav.c-footer__list(aria-label='Footer')
+      each item in nav
+        a.c-footer__link(href=item.href)= item.label
+    p.c-footer__copy= site.copy

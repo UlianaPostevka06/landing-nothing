@@ -1,0 +1,14 @@
+section.c-hero
+  .c-hero__media
+    +picture({
+      name: hero.image.name,
+      alt: hero.image.alt,
+      width: hero.image.width,
+      height: hero.image.height,
+      cls: 'c-hero__image',
+      eager: true,
+      widths: hero.image.widths,
+      sizes: hero.image.sizes,
+    })
+  .o-grid.c-hero__inner
+    h1.c-hero__title= hero.title

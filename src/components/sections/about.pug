@@ -1,0 +1,6 @@
+section#about.c-about
+  .o-grid
+    +section-title(about.title, { mix: 'c-about__title' })
+    .c-about__content
+      each paragraph in about.paragraphs
+        p= paragraph

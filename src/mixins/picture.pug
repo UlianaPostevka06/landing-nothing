@@ -1,23 +1,27 @@
-mixin picture(name, alt = '', width = 400, height = 316, cls = '', sizes = '(min-width: 1280px) 357px, (min-width: 768px) 50vw, 100vw')
+//- <picture> з AVIF + WebP + fallback, srcset/sizes, width/height, art direction.
+//- Файли очікуються як  <imgBase><name>-<width>.<avif|webp|jpg>  (подивись, як їх називає скрипт з lab-09, і поправ ТУТ).
+//- +picture({ name:'hero', alt:'', width:1260, height:720, cls:'c-hero__image', eager:true,
+//-            widths:[480,960,1440,1920], sizes:'100vw', art:[{ media:'(min-width: 1260px)', name:'hero-desktop' }] })
+mixin picture(o)
+  - const ext = o.fallback || 'jpg';
+  - const widths = o.widths || [480, 960, 1440];
+  - const sizes = o.sizes || '100vw';
+  - const set = (n, e) => widths.map((w) => `${imgBase}${n}-${w}.${e} ${w}w`).join(', ');
   picture
-    source(
-      srcset=`images/${name}@1x.avif 1x, images/${name}@2x.avif 2x`,
-      sizes=sizes,
-      type='image/avif'
-    )
-    source(
-      srcset=`images/${name}@1x.webp 1x, images/${name}@2x.webp 2x`,
-      sizes=sizes,
-      type='image/webp'
-    )
+    each art in o.art || []
+      source(type='image/avif', media=art.media, srcset=set(art.name, 'avif'), sizes=sizes)
+      source(type='image/webp', media=art.media, srcset=set(art.name, 'webp'), sizes=sizes)
+    source(type='image/avif', srcset=set(o.name, 'avif'), sizes=sizes)
+    source(type='image/webp', srcset=set(o.name, 'webp'), sizes=sizes)
     img(
-      class=cls || false,
-      src=`images/${name}@1x.jpg`,
-      srcset=`images/${name}@2x.jpg 2x`,
+      class=o.cls,
+      src=`${imgBase}${o.name}-${widths[widths.length - 1]}.${ext}`,
+      srcset=set(o.name, ext),
       sizes=sizes,
-      width=width,
-      height=height,
-      alt=alt,
-      loading='lazy',
+      alt=o.alt || '',
+      width=o.width,
+      height=o.height,
+      loading=o.eager ? null : 'lazy',
+      fetchpriority=o.eager ? 'high' : null,
       decoding='async'
     )

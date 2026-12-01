@@ -1,0 +1,23 @@
+section#categories.c-categories
+  .o-grid
+    +section-title('Browse Nothing products by category', { mix: 'c-categories__title' })
+    ul.c-categories__list
+      each category in categories
+        li.c-categories__group
+          a.c-category(href=category.href)
+            .o-grid.o-grid--inner.c-category__gallery
+              each tile, index in category.tiles
+                div(
+                  class=['c-category__tile', index === 0 ? 'c-category__tile--first' : 'c-category__tile--second']
+                )
+                  +picture({
+                    name: tile.image,
+                    alt: tile.alt,
+                    width: tile.width,
+                    height: tile.height,
+                    cls: 'c-category__image',
+                    widths: tile.widths,
+                    sizes: tile.sizes,
+                  })
+            span.c-category__title= category.title
+    +btn('View all', { href: '#', mix: 'c-categories__button' })

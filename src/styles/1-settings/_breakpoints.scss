@@ -1,0 +1,5 @@
+// Брейкпоінти макета (mobile first, min-width). Звір з Figma: фрейми 320 / 744 / 1260
+$breakpoints: (
+  tablet: 744px,
+  desktop: 1260px,
+) !default;

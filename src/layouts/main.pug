@@ -1,31 +1,26 @@
-include ../data/site
-include ../mixins/btn
-include ../mixins/section-title
-include ../mixins/picture
-include ../mixins/work-card
-include ../mixins/icon
-
+include ../data/site.pug
+include ../mixins/icon.pug
+include ../mixins/btn.pug
+include ../mixins/picture.pug
+include ../mixins/field.pug
+include ../mixins/section-title.pug
+include ../mixins/product-card.pug
 doctype html
-html(lang='en')
+html(lang=site.lang)
   head
-    meta(charset='UTF-8')
-    meta(name='viewport', content='width=device-width, initial-scale=1.0')
-    block meta
-    title
-      block title
-        | Keepsake
+    meta(charset='utf-8')
+    meta(name='viewport', content='width=device-width, initial-scale=1')
+    title= site.title
+    meta(name='description', content=site.description)
+    link(rel='icon', href='/favicon.svg', type='image/svg+xml')
     link(rel='preconnect', href='https://fonts.googleapis.com')
     link(rel='preconnect', href='https://fonts.gstatic.com', crossorigin)
     link(
-      href='https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Open+Sans:wght@300;400;700&family=Oswald:wght@300;400;700&display=swap',
-      rel='stylesheet'
+      rel='stylesheet',
+      href='https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@700&family=Space+Mono:wght@400;700&display=swap'
     )
     link(rel='stylesheet', href='/src/styles/main.scss')
-    block styles
-  body#top
-    include ../includes/sprite
-    include ../components/header
-    main
+    body
+      include ../includes/sprite.pug
+      a.c-skip-link(href='#main') Skip to content
       block content
-    include ../components/footer
-    block scripts

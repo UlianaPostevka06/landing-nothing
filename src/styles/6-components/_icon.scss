@@ -1,0 +1,12 @@
+// іконки з SVG-спрайту; колір - через currentColor
+.c-icon {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  fill: currentcolor;
+}
+
+.c-icon--lg {
+  width: 32px;
+  height: 32px;
+}

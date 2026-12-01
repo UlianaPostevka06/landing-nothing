@@ -1,0 +1,23 @@
+//- +field({ name:'email', label:'Email', type:'email', placeholder:'Email', autocomplete:'email', required:true })
+mixin field(o)
+  - const id = `field-${o.name}`;
+  div(class=['c-field', o.mix])
+    label.c-field__label.u-visually-hidden(for=id)= o.label
+    if o.textarea
+      textarea.c-field__input.c-field__input--textarea(
+        id=id,
+        name=o.name,
+        rows='5',
+        placeholder=o.placeholder,
+        autocomplete=o.autocomplete,
+        required=o.required
+      )
+    else
+      input.c-field__input(
+        id=id,
+        name=o.name,
+        type=o.type || 'text',
+        placeholder=o.placeholder,
+        autocomplete=o.autocomplete,
+        required=o.required
+      )

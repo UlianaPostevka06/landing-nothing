@@ -1,0 +1,18 @@
+$grid: (
+  columns: (
+    mobile: 2,
+    tablet: 6,
+    desktop: 12,
+  ),
+  gutter: (
+    mobile: 20px,
+    tablet: 24px,
+    desktop: 24px,
+  ),
+  margin: (
+    mobile: 20px,
+    tablet: 72px,
+    desktop: 120px,
+  ),
+  max-width: 1260px,
+) !default;

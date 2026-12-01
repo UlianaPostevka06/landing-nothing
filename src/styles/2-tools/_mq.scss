@@ -1,0 +1,14 @@
+@use 'sass:map';
+@use '../1-settings/breakpoints' as bp;
+
+@mixin mq($name) {
+  $width: map.get(bp.$breakpoints, $name);
+
+  @if not $width {
+    @error 'Невідомий брейкпоінт: #{$name}';
+  }
+
+  @media (min-width: $width) {
+    @content;
+  }
+}

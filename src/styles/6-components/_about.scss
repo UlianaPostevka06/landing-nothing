@@ -1,0 +1,38 @@
+@use '../2-tools' as *;
+
+.c-about {
+  padding-block: var(--space-xl, 64px);
+
+  @include mq(desktop) {
+    padding-block: var(--space-xxl, 96px);
+  }
+}
+
+.c-about__title {
+  grid-column: 1 / -1;
+  margin-bottom: var(--space-m, 24px);
+
+  @include mq(tablet) {
+    grid-column: 1 / span 3;
+    margin-bottom: 0;
+  }
+
+  @include mq(desktop) {
+    grid-column: 1 / span 5;
+  }
+}
+
+.c-about__content {
+  display: grid;
+  gap: var(--space-m, 24px);
+  grid-column: 1 / -1;
+  line-height: 1.6;
+
+  @include mq(tablet) {
+    grid-column: 4 / -1;
+  }
+
+  @include mq(desktop) {
+    grid-column: 7 / -1;
+  }
+}

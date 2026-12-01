@@ -1,0 +1,42 @@
+$font-families: (
+  heading: '"Space Grotesk", Arial, sans-serif',
+  body: '"Space Mono", "Courier New", monospace',
+) !default;
+$font-weights: (
+  regular: 400,
+  medium: 500,
+  bold: 700,
+) !default;
+
+// розміри по брейкпоінтах: mobile (320) / tablet (744) / desktop (1260)
+$font-sizes: (
+  mobile: (
+    body: 14px,
+    small: 12px,
+    h1: 40px,
+    h2: 28px,
+    h3: 20px,
+  ),
+  tablet: (
+    body: 16px,
+    small: 14px,
+    h1: 56px,
+    h2: 36px,
+    h3: 24px,
+  ),
+  desktop: (
+    body: 16px,
+    small: 14px,
+    h1: 72px,
+    h2: 48px,
+    h3: 28px,
+  ),
+) !default;
+$line-heights: (
+  body: 1.5,
+  heading: 1.1,
+) !default;
+$letter-spacings: (
+  body: 0,
+  heading: -0.02em,
+) !default;

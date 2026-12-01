@@ -1,2 +1,2 @@
-mixin section-title(text, id = '')
-  h2.section-title(id=id || false)= text
+mixin section-title(text, o = {})
+  h2(class=['c-section-title', o.mix])= text

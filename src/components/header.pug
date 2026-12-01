@@ -1,0 +1,25 @@
+header.c-header.o-grid
+  a.c-logo.c-header__logo(href='/', aria-label=`${site.brand} - home`)
+    img.c-logo__image(src='images/logo.svg', alt=site.brand, width='172', height='24')
+  .c-header__actions
+    a.c-header__phone(href=site.phone.href)
+      +icon('phone')
+      span.c-header__phone-number= site.phone.label
+    .c-nav
+      input#menu-toggle.c-nav__toggle(type='checkbox', aria-label='Open menu')
+      label.c-nav__burger(for='menu-toggle')
+        +icon('burger')
+      nav.c-nav__overlay(aria-label='Main menu')
+        .o-grid.c-nav__top
+          a.c-logo(href='/', aria-label=`${site.brand} - home`)
+            img.c-logo__image(src='images/logo.svg', alt=site.brand, width='172', height='24')
+          label.c-nav__close.c-nav__top-close(for='menu-toggle')
+            +icon('close')
+        .o-grid
+          ul.c-nav__list
+            each item in nav
+              li
+                a.c-nav__link(href=item.href)= item.label
+          .c-nav__contacts
+            a.c-nav__phone(href=site.phone.href)= site.phone.label
+            a.c-nav__call(href=site.phone.href) CALL TO ORDER

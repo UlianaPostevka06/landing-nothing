@@ -1,4 +1,8 @@
-mixin btn(text, href = '#', variant = 'primary', extraClass = '')
-  a(class=`btn btn--${variant} ${extraClass}`.trim(), href=href)&attributes(attributes)
-    block
-    = text
+//- +btn('Текст', { href: '#', mod: 'secondary', mix: 'parent__item' })  -> <a>, без href -> <button>
+mixin btn(label, o = {})
+  - const tag = o.href ? 'a' : 'button';
+  #{tag}(
+    class=['c-button', o.mod ? `c-button--${o.mod}` : null, o.mix],
+    href=o.href,
+    type=o.href ? null : o.type || 'button'
+  )&attributes(attributes)= label

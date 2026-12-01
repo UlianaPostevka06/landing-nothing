@@ -1,0 +1,41 @@
+section#contacts.c-contacts
+  .o-grid
+    +section-title('Contact us', { mix: 'c-contacts__title' })
+    form.c-contacts__form(action='#', method='post')
+      +field({
+        name: 'name',
+        label: 'Name',
+        placeholder: 'Name',
+        autocomplete: 'name',
+        required: true,
+      })
+      +field({
+        name: 'email',
+        label: 'Email',
+        type: 'email',
+        placeholder: 'Email',
+        autocomplete: 'email',
+        required: true,
+      })
+      +field({
+        name: 'message',
+        label: 'Message',
+        placeholder: 'Message',
+        textarea: true,
+        required: true,
+      })
+      +btn('Send', { type: 'submit', mix: 'c-contacts__submit' })
+    .c-contacts__info
+      .c-contacts__group
+        span.c-contacts__label Phone
+        a.c-contacts__link(href=site.phone.href)= site.phone.label
+      .c-contacts__group
+        span.c-contacts__label Email
+        a.c-contacts__link(href=`mailto:${site.email}`)= site.email
+      .c-contacts__group
+        span.c-contacts__label Address
+        address.c-contacts__address
+          each line, idx in site.address
+            if idx > 0
+              br
+            = line

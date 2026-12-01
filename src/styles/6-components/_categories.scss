@@ -1,0 +1,42 @@
+@use '../2-tools' as *;
+
+.c-categories {
+  padding-block: var(--space-xl, 64px);
+
+  @include mq(desktop) {
+    padding-block: var(--space-xxl, 96px);
+  }
+}
+
+.c-categories__title {
+  grid-column: 1 / -1;
+  margin-bottom: var(--space-l, 32px);
+}
+
+.c-categories__list {
+  display: grid;
+  grid-column: 1 / -1;
+  row-gap: var(--space-xl, 56px);
+}
+
+.c-categories__group {
+  display: grid;
+}
+
+.c-categories__button {
+  grid-column: 1 / -1;
+  justify-self: start;
+  width: 100%;
+  margin-top: var(--space-l, 32px);
+
+  @include mq(tablet) {
+    width: auto;
+    min-width: 240px;
+  }
+
+  @include mq(desktop) {
+    grid-column: 1 / span 4;
+    width: 100%;
+    min-width: 0;
+  }
+}

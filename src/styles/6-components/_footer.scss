@@ -1,0 +1,48 @@
+@use '../2-tools' as *;
+
+.c-footer {
+  padding-block: var(--space-l);
+  color: var(--color-on-dark);
+  background-color: var(--color-dark);
+}
+
+.c-footer__logo {
+  grid-column: 1 / -1;
+  margin-bottom: var(--space-m);
+
+  @include mq(desktop) {
+    grid-column: 1 / span 4;
+    margin-bottom: 0;
+  }
+}
+
+.c-footer__list {
+  display: grid;
+  gap: var(--space-xs);
+  grid-column: 1 / -1;
+
+  @include mq(desktop) {
+    grid-column: 5 / span 4;
+  }
+}
+
+.c-footer__link {
+  transition: color var(--transition-fast);
+
+  &:hover {
+    color: var(--color-accent);
+  }
+}
+
+.c-footer__copy {
+  grid-column: 1 / -1;
+  margin-top: var(--space-m);
+  font-size: var(--font-size-small);
+  color: var(--color-text-muted);
+
+  @include mq(desktop) {
+    grid-column: 9 / -1;
+    margin-top: 0;
+    text-align: right;
+  }
+}

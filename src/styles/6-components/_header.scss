@@ -1,0 +1,58 @@
+@use '../2-tools' as *;
+
+.c-header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 20;
+  align-items: center;
+  min-height: var(--header-height, 80px);
+}
+
+.c-header__logo {
+  grid-column: 1;
+
+  @include mq(tablet) {
+    grid-column: 1 / span 3;
+  }
+}
+
+.c-header__actions {
+  display: flex;
+  gap: var(--space-m, 24px);
+  align-items: center;
+  justify-self: end;
+  grid-column: 2;
+
+  @include mq(tablet) {
+    grid-column: 4 / -1;
+  }
+}
+
+.c-header__phone {
+  display: inline-flex;
+  gap: var(--space-xs, 8px);
+  align-items: center;
+  text-decoration: none;
+}
+
+.c-header__phone-number {
+  max-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  opacity: 0;
+  font-family: var(--font-heading);
+  font-size: 0.75rem;
+  font-weight: var(--font-weight-bold, 700);
+  letter-spacing: 0.08em;
+  transition:
+    max-width var(--transition-base, 0.3s ease),
+    opacity var(--transition-base, 0.3s ease);
+}
+
+.c-header__phone:hover .c-header__phone-number,
+.c-header__phone:focus-visible .c-header__phone-number {
+  max-width: 16em;
+  opacity: 1;
+}

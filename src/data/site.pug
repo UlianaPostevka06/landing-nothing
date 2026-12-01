@@ -1,0 +1,116 @@
+//- Дані сторінки. Тексти бери З МАКЕТА (видимий текст, не назви шарів).
+//- imgBase - ЄДИНЕ місце, де вказано, куди скрипт зображень (npm run images) кладе файли.
+-
+  const imgBase = '/images/'
+
+  const site = {
+    lang: 'en',
+    title: 'Nothing — Bring joy back to the everyday',
+    description: 'Nothing is a London-based tech company crafting intuitive, seamlessly connected products including Phone (1), Ear (2), and Ear (stick).',
+    brand: 'NOTHING (R)',
+    phone: { label: '+1 234 5555-55-55', href: 'tel:+123455555555' },
+    email: 'hello@nothing.com',
+    address: [
+      '400 first ave.',
+      'suite 700',
+      'Minneapolis, MN 55401',
+    ],
+    copy: '© 2026 Nothing Technology Limited'
+  }
+
+  const nav = [
+    { label: 'Products', href: '#products' },
+    { label: 'Store', href: '#categories' },
+    { label: 'Login', href: '#contacts' },
+    { label: 'Cart(0)', href: '#products' }
+  ]
+
+  const hero = {
+    title: 'Bring joy back to the everyday',
+    image: {
+      name: 'hero',
+      alt: 'Woman holding a Nothing Phone (1) in front of her face',
+      width: 1260,
+      height: 720,
+      widths: [640, 960, 1260],
+      sizes: '100vw'
+    }
+  }
+
+  const productImg = { width: 324, height: 324, widths: [162, 324], sizes: '(min-width: 1260px) 324px, (min-width: 744px) 600px, calc(100vw - 40px)' }
+  const products = [
+    Object.assign({
+      image: 'product-phone',
+      alt: 'Nothing Phone (1) back view with Glyph Interface',
+      title: 'Phone (1)',
+      text: 'Designed with instinct, to bring joy back to the everyday. Through the Glyph Interface, a perfected OS and exceptional dual camera. All startlingly fast.',
+      price: '$499.00',
+      href: '#'
+    }, productImg),
+    Object.assign({
+      image: 'product-ear-2',
+      alt: 'Nothing Ear (2) in a transparent charging case',
+      title: 'Ear (2)',
+      text: 'Perfecting the path from artist to ear. So that music sounds just as it was intended.',
+      price: '$149.00',
+      href: '#'
+    }, productImg),
+    Object.assign({
+      image: 'product-ear-stick',
+      alt: 'Nothing Ear (stick) cylindrical transparent case with two earbuds',
+      title: 'Ear (stick)',
+      text: "Tech you can't feel. Leaving just space for sound to come to life. Powered by custom sound technology.",
+      price: '$119.00',
+      href: '#'
+    }, productImg)
+  ]
+
+  const tileWide = { width: 672, height: 324, widths: [336, 672], sizes: '(min-width: 1260px) 672px, (min-width: 744px) 392px, calc((100vw - 60px) / 2)' }
+  const tileNarrow = { width: 324, height: 324, widths: [162, 324], sizes: '(min-width: 1260px) 324px, (min-width: 744px) 184px, calc((100vw - 60px) / 2)' }
+
+  const categories = [
+    {
+      title: 'All products',
+      href: '#',
+      tiles: [
+        Object.assign({ image: 'category-all-1', alt: 'Two budgies sitting on a Nothing phone' }, tileWide),
+        Object.assign({ image: 'category-all-2', alt: 'Hand holding an open Nothing earbuds case' }, tileNarrow)
+      ]
+    },
+    {
+      title: 'Audio',
+      href: '#',
+      tiles: [
+        Object.assign({ image: 'category-audio-1', alt: 'Single transparent Nothing earbud' }, tileNarrow),
+        Object.assign({ image: 'category-audio-2', alt: 'Hand holding Nothing Ear (stick) case' }, tileWide)
+      ]
+    },
+    {
+      title: 'Accessories',
+      href: '#',
+      tiles: [
+        Object.assign({ image: 'category-acc-1', alt: 'Transparent Nothing phone case on a grey background' }, tileWide),
+        Object.assign({ image: 'category-acc-2', alt: 'White Nothing wall charger' }, tileNarrow)
+      ]
+    }
+  ]
+
+  const about = {
+    title: 'About us',
+    paragraphs: [
+      "We're a London-based tech company on a mission to remove barriers between people and technology.",
+      "To do this, we're crafting intuitive, seamlessly connected products that improve our lives without getting in the way. No confusing tech-speak. No silly product names. Just artistry, passion and trust. And products we're proud to share with our friends and family. Simple.",
+      "Because beautiful tech shouldn't be complicated."
+    ]
+  }
+
+  const banner = {
+    image: {
+      name: 'banner',
+      alt: 'Close-up macro texture of Nothing device hardware',
+      width: 1260,
+      height: 460,
+      widths: [640, 960, 1260],
+      sizes: '100vw'
+    }
+  }

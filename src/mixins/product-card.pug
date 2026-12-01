@@ -1,0 +1,15 @@
+mixin product-card(p, o = {})
+  article(class=['c-product-card', o.mix])
+    .c-product-card__media
+      +picture({
+        name: p.image,
+        alt: p.alt,
+        width: p.width,
+        height: p.height,
+        cls: 'c-product-card__image',
+        widths: p.widths,
+        sizes: p.sizes,
+      })
+    h3.c-product-card__title= p.title
+    p.c-product-card__text= p.text
+    p.c-product-card__price= p.price
