@@ -4,7 +4,7 @@
   position: relative;
   display: grid;
   align-items: end;
-  min-height: 460px;
+  min-height: 568px;
   overflow: hidden;
   color: var(--color-text, #1d1d1b);
   background-color: var(--color-surface, #f2f2f2);
@@ -35,7 +35,7 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 62% center;
+  object-position: 50% 25%;
 
   @include mq(desktop) {
     object-position: center;
@@ -46,9 +46,11 @@
   position: relative;
   z-index: 1;
   width: 100%;
-  padding-block: var(--space-l, 32px) var(--space-xl, 64px);
+  padding-inline: 20px;
+  padding-block: 32px 40px;
 
   @include mq(desktop) {
+    padding-inline: 0;
     padding-block: var(--space-xl, 64px) var(--space-xxl, 96px);
   }
 }
