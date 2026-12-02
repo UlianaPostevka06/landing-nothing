@@ -1,7 +1,7 @@
 section#products.c-products
   .o-grid
     +section-title('Recommended', { mix: 'c-products__title' })
-    ul.o-grid.o-grid--inner.c-products__list
+    ul.c-products__list
       each product in products
         li.c-products__item
           +product-card(product)
