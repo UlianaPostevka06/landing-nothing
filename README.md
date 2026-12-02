@@ -3,8 +3,8 @@
 Лабораторна робота №10 — адаптивний лендінг за макетом Figma.
 
 - **Варіант:** 2 — Nothing (сторінка `v2 Nothing`), методологія **BEM + ITCSS**
-- **Макет:** TODO: посилання на Figma
-- **Демо:** TODO: https://<user>.github.io/landing-nothing/
+- **Макет:** (https://www.figma.com/design/xIVUXiPZ3hdpEFiIC0qbTL/BOSE-New-Version?node-id=6802-139&p=f&t=WIUdU7WzWeaCArBA-0)
+- **Демо:** (https://<user>.github.io/landing-nothing/](https://ulianapostevka06.github.io/landing-nothing/)
 - **Стек:** Vite, Pug, SCSS, PostCSS (Autoprefixer + Browserslist), Prettier, Stylelint, husky + lint-staged. Без JavaScript і без фреймворків.
 
 ## Команди
